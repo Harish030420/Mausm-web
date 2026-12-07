@@ -764,6 +764,1230 @@
     .wc-purple::before { background: var(--info); }
     .wc-gray::before   { background: #5a6e82; }
 
+    /* ───────── CLASSIC GOOGLE-STYLE ANIMATED AQI WIDGET BOX ───────── */
+    .widget-card.widget-aqi {
+      --aqi-accent: #51cf66;
+      --aqi-glow: rgba(81, 207, 102, 0.28);
+      --aqi-bg-top: #132a27;
+      --aqi-bg-mid: #16362f;
+      --aqi-bg-bot: #0f1d24;
+      background: linear-gradient(155deg, var(--aqi-bg-top) 0%, var(--aqi-bg-mid) 52%, var(--aqi-bg-bot) 100%);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .widget-card.widget-aqi::before {
+      background: linear-gradient(90deg, transparent, var(--aqi-accent), transparent);
+      opacity: 0.95;
+    }
+
+    .widget-card.widget-aqi:hover {
+      border-color: var(--aqi-accent);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 24px var(--aqi-glow);
+    }
+
+    /* AQI Severity Atmospheric Themes */
+    .widget-card.widget-aqi.aqi-good {
+      --aqi-accent: #4ade80;
+      --aqi-glow: rgba(74, 222, 128, 0.26);
+      --aqi-bg-top: #102a25;
+      --aqi-bg-mid: #143b31;
+      --aqi-bg-bot: #0d1d24;
+    }
+    .widget-card.widget-aqi.aqi-moderate {
+      --aqi-accent: #fbbf24;
+      --aqi-glow: rgba(251, 191, 36, 0.25);
+      --aqi-bg-top: #2b2416;
+      --aqi-bg-mid: #3a2d18;
+      --aqi-bg-bot: #171d24;
+    }
+    .widget-card.widget-aqi.aqi-poor {
+      --aqi-accent: #fb923c;
+      --aqi-glow: rgba(251, 146, 60, 0.28);
+      --aqi-bg-top: #332018;
+      --aqi-bg-mid: #47281a;
+      --aqi-bg-bot: #1a1922;
+    }
+    .widget-card.widget-aqi.aqi-unhealthy {
+      --aqi-accent: #fb4d7a;
+      --aqi-glow: rgba(251, 77, 122, 0.32);
+      --aqi-bg-top: #361826;
+      --aqi-bg-mid: #531f33;
+      --aqi-bg-bot: #1c1522;
+    }
+    .widget-card.widget-aqi.aqi-severe {
+      --aqi-accent: #c084fc;
+      --aqi-glow: rgba(192, 132, 252, 0.30);
+      --aqi-bg-top: #2c193a;
+      --aqi-bg-mid: #432257;
+      --aqi-bg-bot: #181426;
+    }
+    .widget-card.widget-aqi.aqi-hazardous {
+      --aqi-accent: #f43f5e;
+      --aqi-glow: rgba(244, 63, 94, 0.36);
+      --aqi-bg-top: #3d121d;
+      --aqi-bg-mid: #5c1828;
+      --aqi-bg-bot: #1c1119;
+    }
+    .widget-card.widget-aqi.aqi-offline {
+      --aqi-accent: #8899aa;
+      --aqi-glow: rgba(136, 153, 170, 0.16);
+      --aqi-bg-top: #1a2430;
+      --aqi-bg-mid: #1e2a38;
+      --aqi-bg-bot: #141c26;
+    }
+
+    /* Animated Background Layers Inside AQI Box */
+    .aqi-bg-scene {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: inherit;
+    }
+
+    .aqi-ambient-glow {
+      position: absolute;
+      top: -36px;
+      left: -24px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--aqi-glow) 0%, transparent 70%);
+      filter: blur(10px);
+      animation: aqiGlowPulse 5.5s ease-in-out infinite;
+    }
+
+    .aqi-haze-layer {
+      position: absolute;
+      width: 200%;
+      left: 0;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .aqi-haze-1 {
+      top: 10%;
+      height: 95px;
+      opacity: 0.22;
+      animation: aqiHazeDrift 24s linear infinite;
+    }
+
+    .aqi-haze-2 {
+      top: 38%;
+      height: 110px;
+      opacity: 0.16;
+      animation: aqiHazeDriftReverse 32s linear infinite;
+    }
+
+    .aqi-skyline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 62px;
+      opacity: 0.20;
+      color: var(--aqi-accent);
+      filter: drop-shadow(0 -4px 10px rgba(0, 0, 0, 0.25));
+    }
+
+    .aqi-bottom-mist {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 55%;
+      background: linear-gradient(to top, rgba(10, 16, 24, 0.55) 0%, transparent 100%);
+    }
+
+    .aqi-particle {
+      position: absolute;
+      bottom: -10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, var(--aqi-accent) 70%, transparent 100%);
+      opacity: 0;
+      animation: aqiParticleFloat var(--p-dur, 9s) linear infinite;
+      animation-delay: var(--p-delay, 0s);
+    }
+
+    @keyframes aqiGlowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.65; }
+      50%      { transform: scale(1.16); opacity: 0.95; }
+    }
+
+    @keyframes aqiHazeDrift {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes aqiHazeDriftReverse {
+      0%   { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes aqiParticleFloat {
+      0%   { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+      18%  { opacity: var(--p-opacity, 0.45); }
+      78%  { opacity: var(--p-opacity, 0.35); }
+      100% { transform: translate3d(var(--p-dx, 24px), -230px, 0) scale(1.15); opacity: 0; }
+    }
+
+    @keyframes aqiLiveRing {
+      0%   { box-shadow: 0 0 0 0 var(--aqi-glow); }
+      70%  { box-shadow: 0 0 0 7px rgba(0, 0, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+    }
+
+    @keyframes aqiMarkerHalo {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(255,255,255,0.9), 0 0 10px var(--aqi-accent); }
+      50%      { box-shadow: 0 0 0 4px rgba(255,255,255,0.35), 0 0 16px var(--aqi-accent); }
+    }
+
+    /* Foreground Layering Inside AQI Card */
+    .widget-aqi .aqi-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      height: 100%;
+    }
+
+    .aqi-live-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #e8edf2;
+    }
+
+    .aqi-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--aqi-accent);
+      animation: aqiLiveRing 2s infinite;
+      flex-shrink: 0;
+    }
+
+    .aqi-status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 25, 35, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: var(--aqi-accent);
+      white-space: nowrap;
+    }
+
+    .aqi-score-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: -2px;
+    }
+
+    .aqi-score-num {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      color: var(--aqi-accent);
+      text-shadow: 0 4px 18px var(--aqi-glow);
+    }
+
+    .aqi-score-unit {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(232, 237, 242, 0.78);
+      letter-spacing: 0.3px;
+    }
+
+    /* Classic Google-style 6-Segment Spectrum Scale */
+    .aqi-spectrum {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 2px 0;
+    }
+
+    .aqi-scale-labels {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      font-size: 8.2px;
+      font-weight: 600;
+      color: rgba(232, 237, 242, 0.78);
+      text-align: center;
+      letter-spacing: -0.15px;
+      white-space: nowrap;
+    }
+
+    .aqi-scale-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 1px;
+    }
+
+    .aqi-seg-1 { background: #4ade80; border-radius: 999px 0 0 999px; }
+    .aqi-seg-2 { background: #facc15; }
+    .aqi-seg-3 { background: #fb923c; }
+    .aqi-seg-4 { background: #fb4d7a; }
+    .aqi-seg-5 { background: #a855f7; }
+    .aqi-seg-6 { background: #e11d48; border-radius: 0 999px 999px 0; }
+
+    .aqi-scale-marker {
+      position: absolute;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--aqi-accent);
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      animation: aqiMarkerHalo 2.2s ease-in-out infinite;
+      transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .aqi-scale-ticks {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      font-size: 9px;
+      color: rgba(232, 237, 242, 0.6);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .aqi-metrics-glass {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(10, 18, 28, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 9px 11px;
+      backdrop-filter: blur(8px);
+    }
+
+    .aqi-metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .aqi-metric-item + .aqi-metric-item {
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      padding-left: 10px;
+    }
+
+    .aqi-metric-lbl {
+      font-size: 10.5px;
+      color: rgba(232, 237, 242, 0.65);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .aqi-metric-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .widget-aqi .widget-desc {
+      color: rgba(232, 237, 242, 0.82);
+      font-size: 12.5px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aqi-ambient-glow,
+      .aqi-haze-layer,
+      .aqi-particle,
+      .aqi-live-dot,
+      .aqi-scale-marker,
+      .uv-sun-rays,
+      .uv-sun-halo,
+      .uv-sun-core,
+      .uv-pulse-wave,
+      .uv-photon-spark,
+      .uv-live-dot,
+      .uv-scale-marker,
+      .pollen-ambient-glow,
+      .pollen-grain,
+      .pollen-live-dot,
+      .pollen-scale-marker,
+      .hum-ambient-glow,
+      .hum-droplet,
+      .hum-wave-layer,
+      .hum-live-dot,
+      .hum-scale-marker {
+        animation: none !important;
+      }
+    }
+
+    /* ───────── CLASSIC SOLAR-ANIMATED UV INDEX WIDGET BOX ───────── */
+    .widget-card.widget-uv {
+      --uv-accent: #fb923c;
+      --uv-glow: rgba(251, 146, 60, 0.30);
+      --uv-bg-top: #2c1c18;
+      --uv-bg-mid: #3a231c;
+      --uv-bg-bot: #161824;
+      background: linear-gradient(155deg, var(--uv-bg-top) 0%, var(--uv-bg-mid) 52%, var(--uv-bg-bot) 100%);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .widget-card.widget-uv::before {
+      background: linear-gradient(90deg, transparent, var(--uv-accent), transparent);
+      opacity: 0.95;
+    }
+
+    .widget-card.widget-uv:hover {
+      border-color: var(--uv-accent);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 24px var(--uv-glow);
+    }
+
+    /* UV Severity Atmospheric Themes */
+    .widget-card.widget-uv.uv-low {
+      --uv-accent: #4ade80;
+      --uv-glow: rgba(74, 222, 128, 0.24);
+      --uv-bg-top: #12282a;
+      --uv-bg-mid: #163638;
+      --uv-bg-bot: #0e1a24;
+    }
+    .widget-card.widget-uv.uv-moderate {
+      --uv-accent: #fbbf24;
+      --uv-glow: rgba(251, 191, 36, 0.28);
+      --uv-bg-top: #2c2212;
+      --uv-bg-mid: #3c2c16;
+      --uv-bg-bot: #171b24;
+    }
+    .widget-card.widget-uv.uv-high {
+      --uv-accent: #fb923c;
+      --uv-glow: rgba(251, 146, 60, 0.32);
+      --uv-bg-top: #341d15;
+      --uv-bg-mid: #4a271a;
+      --uv-bg-bot: #191824;
+    }
+    .widget-card.widget-uv.uv-very-high {
+      --uv-accent: #fb4d7a;
+      --uv-glow: rgba(251, 77, 122, 0.34);
+      --uv-bg-top: #371625;
+      --uv-bg-mid: #501d32;
+      --uv-bg-bot: #1a1524;
+    }
+    .widget-card.widget-uv.uv-extreme {
+      --uv-accent: #c084fc;
+      --uv-glow: rgba(192, 132, 252, 0.36);
+      --uv-bg-top: #2b163d;
+      --uv-bg-mid: #421f5e;
+      --uv-bg-bot: #171326;
+    }
+
+    /* Animated Solar Background Layers Inside UV Box */
+    .uv-bg-scene {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: inherit;
+    }
+
+    .uv-solar-orb {
+      position: absolute;
+      top: -54px;
+      right: -54px;
+      width: 190px;
+      height: 190px;
+      pointer-events: none;
+    }
+
+    .uv-sun-rays {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        var(--uv-glow) 0deg 10deg,
+        transparent 10deg 24deg
+      );
+      -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.95) 18%, rgba(0,0,0,0.45) 48%, transparent 72%);
+      mask-image: radial-gradient(circle, rgba(0,0,0,0.95) 18%, rgba(0,0,0,0.45) 48%, transparent 72%);
+      animation: uvRaysRotate 28s linear infinite;
+      opacity: 0.75;
+    }
+
+    .uv-sun-halo {
+      position: absolute;
+      inset: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--uv-glow) 0%, transparent 70%);
+      animation: uvCoronaPulse 4.5s ease-in-out infinite;
+    }
+
+    .uv-sun-core {
+      position: absolute;
+      inset: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 38%, #fff7ed 0%, var(--uv-accent) 65%, transparent 100%);
+      opacity: 0.42;
+      box-shadow: 0 0 26px var(--uv-glow);
+      animation: uvCoronaPulse 3.6s ease-in-out infinite;
+    }
+
+    .uv-pulse-wave {
+      position: absolute;
+      inset: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--uv-accent);
+      opacity: 0;
+      animation: uvWaveExpand 5.4s ease-out infinite;
+    }
+
+    .uv-pulse-wave.wave-2 {
+      animation-delay: -2.7s;
+    }
+
+    .uv-photon-spark {
+      position: absolute;
+      bottom: -8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffbeb 0%, var(--uv-accent) 70%, transparent 100%);
+      opacity: 0;
+      animation: uvSparkleFloat var(--s-dur, 8s) ease-in-out infinite;
+      animation-delay: var(--s-delay, 0s);
+    }
+
+    .uv-bottom-glow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 48%;
+      background: linear-gradient(to top, rgba(10, 14, 24, 0.56) 0%, transparent 100%);
+    }
+
+    .uv-horizon-svg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 54px;
+      opacity: 0.18;
+      color: var(--uv-accent);
+    }
+
+    @keyframes uvRaysRotate {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes uvCoronaPulse {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50%      { transform: scale(1.14); opacity: 0.85; }
+    }
+
+    @keyframes uvWaveExpand {
+      0%   { transform: scale(0.65); opacity: 0.45; }
+      100% { transform: scale(2.05); opacity: 0; }
+    }
+
+    @keyframes uvSparkleFloat {
+      0%   { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+      20%  { opacity: var(--s-opacity, 0.5); }
+      75%  { opacity: var(--s-opacity, 0.35); }
+      100% { transform: translate3d(var(--s-dx, -16px), -210px, 0) scale(1.1); opacity: 0; }
+    }
+
+    @keyframes uvLiveRing {
+      0%   { box-shadow: 0 0 0 0 var(--uv-glow); }
+      70%  { box-shadow: 0 0 0 7px rgba(0, 0, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+    }
+
+    @keyframes uvMarkerHalo {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(255,255,255,0.9), 0 0 10px var(--uv-accent); }
+      50%      { box-shadow: 0 0 0 4px rgba(255,255,255,0.35), 0 0 16px var(--uv-accent); }
+    }
+
+    /* Foreground Layering Inside UV Card */
+    .widget-uv .uv-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      height: 100%;
+    }
+
+    .uv-live-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #e8edf2;
+    }
+
+    .uv-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--uv-accent);
+      animation: uvLiveRing 2s infinite;
+      flex-shrink: 0;
+    }
+
+    .uv-status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 25, 35, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: var(--uv-accent);
+      white-space: nowrap;
+    }
+
+    .uv-score-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: -2px;
+    }
+
+    .uv-score-num {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      color: var(--uv-accent);
+      text-shadow: 0 4px 18px var(--uv-glow);
+    }
+
+    .uv-score-unit {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(232, 237, 242, 0.78);
+      letter-spacing: 0.3px;
+    }
+
+    /* 5-Segment UV Risk Spectrum Scale */
+    .uv-spectrum {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 2px 0;
+    }
+
+    .uv-scale-labels {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      font-size: 8.5px;
+      font-weight: 600;
+      color: rgba(232, 237, 242, 0.78);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .uv-scale-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 1px;
+    }
+
+    .uv-seg-1 { background: #4ade80; border-radius: 999px 0 0 999px; }
+    .uv-seg-2 { background: #facc15; }
+    .uv-seg-3 { background: #fb923c; }
+    .uv-seg-4 { background: #fb4d7a; }
+    .uv-seg-5 { background: #c084fc; border-radius: 0 999px 999px 0; }
+
+    .uv-scale-marker {
+      position: absolute;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--uv-accent);
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      animation: uvMarkerHalo 2.2s ease-in-out infinite;
+      transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .uv-scale-ticks {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      font-size: 9px;
+      color: rgba(232, 237, 242, 0.6);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .uv-metrics-glass {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(10, 18, 28, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 9px 11px;
+      backdrop-filter: blur(8px);
+    }
+
+    .uv-metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .uv-metric-item + .uv-metric-item {
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      padding-left: 10px;
+    }
+
+    .uv-metric-lbl {
+      font-size: 10.5px;
+      color: rgba(232, 237, 242, 0.65);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .uv-metric-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .widget-uv .widget-desc {
+      color: rgba(232, 237, 242, 0.82);
+      font-size: 12.5px;
+    }
+
+    /* ───────── CLASSIC BOTANICAL-ANIMATED POLLEN WIDGET BOX ───────── */
+    .widget-card.widget-pollen {
+      --pollen-accent: #4ade80;
+      --pollen-glow: rgba(74, 222, 128, 0.28);
+      --pollen-bg-top: #112a22;
+      --pollen-bg-mid: #16382b;
+      --pollen-bg-bot: #0d1c1d;
+      background: linear-gradient(155deg, var(--pollen-bg-top) 0%, var(--pollen-bg-mid) 52%, var(--pollen-bg-bot) 100%);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .widget-card.widget-pollen::before {
+      background: linear-gradient(90deg, transparent, var(--pollen-accent), transparent);
+      opacity: 0.95;
+    }
+
+    .widget-card.widget-pollen:hover {
+      border-color: var(--pollen-accent);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 24px var(--pollen-glow);
+    }
+
+    .widget-card.widget-pollen.pollen-low {
+      --pollen-accent: #4ade80;
+      --pollen-glow: rgba(74, 222, 128, 0.25);
+      --pollen-bg-top: #112a21;
+      --pollen-bg-mid: #163b2d;
+      --pollen-bg-bot: #0d1c1d;
+    }
+    .widget-card.widget-pollen.pollen-moderate {
+      --pollen-accent: #facc15;
+      --pollen-glow: rgba(250, 204, 21, 0.28);
+      --pollen-bg-top: #292613;
+      --pollen-bg-mid: #3a3418;
+      --pollen-bg-bot: #161c20;
+    }
+    .widget-card.widget-pollen.pollen-high {
+      --pollen-accent: #fb7185;
+      --pollen-glow: rgba(251, 113, 133, 0.32);
+      --pollen-bg-top: #341724;
+      --pollen-bg-mid: #4d2031;
+      --pollen-bg-bot: #191522;
+    }
+    .widget-card.widget-pollen.pollen-offline {
+      --pollen-accent: #8899aa;
+      --pollen-glow: rgba(136, 153, 170, 0.16);
+      --pollen-bg-top: #1a2430;
+      --pollen-bg-mid: #1e2a38;
+      --pollen-bg-bot: #141c26;
+    }
+
+    .pollen-bg-scene,
+    .hum-bg-scene {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: inherit;
+    }
+
+    .pollen-ambient-glow {
+      position: absolute;
+      top: -30px;
+      left: -20px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--pollen-glow) 0%, transparent 70%);
+      filter: blur(10px);
+      animation: pollenGlowPulse 6s ease-in-out infinite;
+    }
+
+    .pollen-grain {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fef9c3 0%, var(--pollen-accent) 70%, transparent 100%);
+      box-shadow: 0 0 8px var(--pollen-glow);
+      opacity: 0;
+      animation: pollenBreezeFloat var(--pg-dur, 10s) ease-in-out infinite;
+      animation-delay: var(--pg-delay, 0s);
+    }
+
+    .pollen-bottom-mist {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 50%;
+      background: linear-gradient(to top, rgba(9, 16, 22, 0.56) 0%, transparent 100%);
+    }
+
+    .pollen-meadow-svg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 60px;
+      opacity: 0.22;
+      color: var(--pollen-accent);
+    }
+
+    @keyframes pollenGlowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50%      { transform: scale(1.15); opacity: 0.9; }
+    }
+
+    @keyframes pollenBreezeFloat {
+      0%   { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+      20%  { opacity: var(--pg-opacity, 0.55); }
+      50%  { transform: translate3d(var(--pg-dx1, 22px), -75px, 0) scale(1); }
+      80%  { opacity: var(--pg-opacity, 0.4); }
+      100% { transform: translate3d(var(--pg-dx2, 48px), -170px, 0) scale(0.8); opacity: 0; }
+    }
+
+    @keyframes pollenLiveRing {
+      0%   { box-shadow: 0 0 0 0 var(--pollen-glow); }
+      70%  { box-shadow: 0 0 0 7px rgba(0, 0, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+    }
+
+    @keyframes pollenMarkerHalo {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(255,255,255,0.9), 0 0 10px var(--pollen-accent); }
+      50%      { box-shadow: 0 0 0 4px rgba(255,255,255,0.35), 0 0 16px var(--pollen-accent); }
+    }
+
+    .widget-pollen .pollen-content,
+    .widget-humidity .hum-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      height: 100%;
+    }
+
+    .pollen-live-label,
+    .hum-live-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #e8edf2;
+    }
+
+    .pollen-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pollen-accent);
+      animation: pollenLiveRing 2s infinite;
+      flex-shrink: 0;
+    }
+
+    .pollen-status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 25, 35, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: var(--pollen-accent);
+      white-space: nowrap;
+    }
+
+    .pollen-score-row,
+    .hum-score-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: -2px;
+    }
+
+    .pollen-score-val {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1px;
+      color: var(--pollen-accent);
+      text-shadow: 0 4px 18px var(--pollen-glow);
+    }
+
+    .pollen-score-unit,
+    .hum-score-unit {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(232, 237, 242, 0.78);
+      letter-spacing: 0.3px;
+    }
+
+    .pollen-spectrum,
+    .hum-spectrum {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 2px 0;
+    }
+
+    .pollen-scale-labels {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      font-size: 8.5px;
+      font-weight: 600;
+      color: rgba(232, 237, 242, 0.78);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .pollen-scale-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 1px;
+    }
+
+    .pollen-seg-1 { background: #34d399; border-radius: 999px 0 0 999px; }
+    .pollen-seg-2 { background: #4ade80; }
+    .pollen-seg-3 { background: #facc15; }
+    .pollen-seg-4 { background: #fb7185; border-radius: 0 999px 999px 0; }
+
+    .pollen-scale-marker {
+      position: absolute;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--pollen-accent);
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      animation: pollenMarkerHalo 2.2s ease-in-out infinite;
+      transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pollen-scale-ticks {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      font-size: 9px;
+      color: rgba(232, 237, 242, 0.6);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pollen-metrics-glass,
+    .hum-metrics-glass {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(10, 18, 28, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 9px 11px;
+      backdrop-filter: blur(8px);
+    }
+
+    .pollen-metric-item,
+    .hum-metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pollen-metric-item + .pollen-metric-item,
+    .hum-metric-item + .hum-metric-item {
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      padding-left: 10px;
+    }
+
+    .pollen-metric-lbl,
+    .hum-metric-lbl {
+      font-size: 10.5px;
+      color: rgba(232, 237, 242, 0.65);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .pollen-metric-val,
+    .hum-metric-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .widget-pollen .widget-desc,
+    .widget-humidity .widget-desc {
+      color: rgba(232, 237, 242, 0.82);
+      font-size: 12.5px;
+    }
+
+    /* ───────── CLASSIC MOISTURE-ANIMATED HUMIDITY WIDGET BOX ───────── */
+    .widget-card.widget-humidity {
+      --hum-accent: #22d3ee;
+      --hum-glow: rgba(34, 211, 238, 0.28);
+      --hum-bg-top: #0f2634;
+      --hum-bg-mid: #133548;
+      --hum-bg-bot: #0c1b26;
+      background: linear-gradient(155deg, var(--hum-bg-top) 0%, var(--hum-bg-mid) 52%, var(--hum-bg-bot) 100%);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .widget-card.widget-humidity::before {
+      background: linear-gradient(90deg, transparent, var(--hum-accent), transparent);
+      opacity: 0.95;
+    }
+
+    .widget-card.widget-humidity:hover {
+      border-color: var(--hum-accent);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 24px var(--hum-glow);
+    }
+
+    .widget-card.widget-humidity.hum-dry {
+      --hum-accent: #fbbf24;
+      --hum-glow: rgba(251, 191, 36, 0.24);
+      --hum-bg-top: #262317;
+      --hum-bg-mid: #312c1c;
+      --hum-bg-bot: #151b24;
+    }
+    .widget-card.widget-humidity.hum-comfort {
+      --hum-accent: #22d3ee;
+      --hum-glow: rgba(34, 211, 238, 0.28);
+      --hum-bg-top: #0f2736;
+      --hum-bg-mid: #13384c;
+      --hum-bg-bot: #0c1c27;
+    }
+    .widget-card.widget-humidity.hum-humid {
+      --hum-accent: #60a5fa;
+      --hum-glow: rgba(96, 165, 250, 0.30);
+      --hum-bg-top: #12233d;
+      --hum-bg-mid: #183256;
+      --hum-bg-bot: #0e192b;
+    }
+
+    .hum-ambient-glow {
+      position: absolute;
+      top: -32px;
+      left: -24px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--hum-glow) 0%, transparent 70%);
+      filter: blur(10px);
+      animation: humGlowPulse 5.5s ease-in-out infinite;
+    }
+
+    .hum-wave-layer {
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 200%;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .hum-wave-1 {
+      height: 68px;
+      opacity: 0.22;
+      animation: humWaveSlide 16s linear infinite;
+    }
+
+    .hum-wave-2 {
+      height: 54px;
+      opacity: 0.16;
+      animation: humWaveSlideReverse 22s linear infinite;
+    }
+
+    .hum-droplet {
+      position: absolute;
+      bottom: -10px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.9) 0%, var(--hum-accent) 65%, transparent 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      opacity: 0;
+      animation: humDropletRise var(--hd-dur, 8.5s) ease-in infinite;
+      animation-delay: var(--hd-delay, 0s);
+    }
+
+    .hum-bottom-mist {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 45%;
+      background: linear-gradient(to top, rgba(8, 15, 24, 0.52) 0%, transparent 100%);
+    }
+
+    @keyframes humGlowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50%      { transform: scale(1.16); opacity: 0.92; }
+    }
+
+    @keyframes humWaveSlide {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes humWaveSlideReverse {
+      0%   { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes humDropletRise {
+      0%   { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
+      20%  { opacity: var(--hd-opacity, 0.5); }
+      80%  { opacity: var(--hd-opacity, 0.35); }
+      100% { transform: translate3d(var(--hd-dx, 10px), -230px, 0) scale(1.05); opacity: 0; }
+    }
+
+    @keyframes humLiveRing {
+      0%   { box-shadow: 0 0 0 0 var(--hum-glow); }
+      70%  { box-shadow: 0 0 0 7px rgba(0, 0, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+    }
+
+    @keyframes humMarkerHalo {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(255,255,255,0.9), 0 0 10px var(--hum-accent); }
+      50%      { box-shadow: 0 0 0 4px rgba(255,255,255,0.35), 0 0 16px var(--hum-accent); }
+    }
+
+    .hum-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--hum-accent);
+      animation: humLiveRing 2s infinite;
+      flex-shrink: 0;
+    }
+
+    .hum-status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 25, 35, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: var(--hum-accent);
+      white-space: nowrap;
+    }
+
+    .hum-score-num {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      color: var(--hum-accent);
+      text-shadow: 0 4px 18px var(--hum-glow);
+    }
+
+    .hum-scale-labels {
+      display: grid;
+      grid-template-columns: 3fr 3.5fr 3.5fr;
+      font-size: 8.5px;
+      font-weight: 600;
+      color: rgba(232, 237, 242, 0.78);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .hum-scale-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: 3fr 3.5fr 3.5fr;
+      gap: 2px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 1px;
+    }
+
+    .hum-seg-1 { background: #fbbf24; border-radius: 999px 0 0 999px; }
+    .hum-seg-2 { background: #22d3ee; }
+    .hum-seg-3 { background: #60a5fa; border-radius: 0 999px 999px 0; }
+
+    .hum-scale-marker {
+      position: absolute;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--hum-accent);
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      animation: humMarkerHalo 2.2s ease-in-out infinite;
+      transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hum-scale-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      color: rgba(232, 237, 242, 0.6);
+      font-variant-numeric: tabular-nums;
+    }
+
     /* ───────── FORECAST ROW ───────── */
     .forecast-section {
       margin-top: 8px;
@@ -1466,6 +2690,7 @@
       <div class="nav-spacer"></div>
       <div class="nav-time" id="navTime"></div>
       <div class="nav-actions">
+        <a href="contact.html" style="font-size:12px;color:var(--text-secondary);text-decoration:none;padding:6px 12px;border-radius:8px;border:1px solid transparent;transition:all 0.3s;font-weight:600;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='rgba(0,180,216,0.2)';this.style.background='rgba(0,180,216,0.08)'" onmouseout="this.style.color='var(--text-secondary)';this.style.borderColor='transparent';this.style.background='transparent'">Contact</a>
         <button class="nav-btn" id="refreshBtn" onclick="fetchLiveWeatherData()" title="Refresh Weather Data">
           <svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
         </button>
@@ -1550,7 +2775,7 @@
 
     const WIDGET_MAP = {
       health:      ['aqi', 'uv', 'pollen', 'humidity'],
-      fitness:     ['sunrise_sunset', 'wind', 'heat_index', 'aqi'],
+      fitness:     ['sunrise_sunset', 'wind', 'heat_index', 'aqi', 'uv'],
       beach:       ['tides', 'waves', 'water_temp', 'sea_state'],
       travel:      ['forecast_multi', 'travel_alerts', 'packing'],
       family:      ['rain_forecast', 'severe_alerts', 'school_commute'],
@@ -1817,33 +3042,68 @@
 
       // 1. AQI (Health & Fitness)
       if (air && air.current && air.current.us_aqi !== null && air.current.us_aqi !== undefined) {
-        const aqiVal = air.current.us_aqi;
-        let aqiBadge = { text: 'Good', bg: 'rgba(81,207,102,0.15)', fg: '#51cf66' };
+        const aqiVal = Math.round(air.current.us_aqi);
+        let aqiBadge = { text: 'Good', bg: 'rgba(74,222,128,0.16)', fg: '#4ade80' };
         let aqiColor = 'green';
-        let aqiDesc = 'Air quality is satisfactory and poses little or no health risk.';
+        let aqiTheme = 'aqi-good';
+        let aqiDesc = 'Clean ambient air quality with minimal health risk for outdoor activities.';
         if (aqiVal > 50 && aqiVal <= 100) {
-          aqiBadge = { text: 'Moderate', bg: 'rgba(255,169,77,0.15)', fg: '#ffa94d' };
+          aqiBadge = { text: 'Moderate', bg: 'rgba(251,191,36,0.16)', fg: '#fbbf24' };
           aqiColor = 'orange';
-          aqiDesc = 'Acceptable air quality. Sensitive individuals may experience mild symptoms.';
+          aqiTheme = 'aqi-moderate';
+          aqiDesc = 'Acceptable air quality. Unusually sensitive people should monitor symptoms.';
         } else if (aqiVal > 100 && aqiVal <= 150) {
-          aqiBadge = { text: 'Unhealthy for Sensitive', bg: 'rgba(255,107,107,0.15)', fg: '#ff6b6b' };
+          aqiBadge = { text: 'Poor', bg: 'rgba(251,146,60,0.18)', fg: '#fb923c' };
+          aqiColor = 'orange';
+          aqiTheme = 'aqi-poor';
+          aqiDesc = 'Sensitive groups may experience mild respiratory effects outdoors.';
+        } else if (aqiVal > 150 && aqiVal <= 200) {
+          aqiBadge = { text: 'Unhealthy', bg: 'rgba(251,77,122,0.2)', fg: '#fb4d7a' };
           aqiColor = 'red';
-          aqiDesc = 'Members of sensitive groups may experience health effects.';
-        } else if (aqiVal > 150) {
-          aqiBadge = { text: 'Unhealthy', bg: 'rgba(255,107,107,0.2)', fg: '#ff6b6b' };
+          aqiTheme = 'aqi-unhealthy';
+          aqiDesc = 'Everyone may begin to experience effects. Limit prolonged outdoor exertion.';
+        } else if (aqiVal > 200 && aqiVal <= 300) {
+          aqiBadge = { text: 'Severe', bg: 'rgba(192,132,252,0.2)', fg: '#c084fc' };
+          aqiColor = 'purple';
+          aqiTheme = 'aqi-severe';
+          aqiDesc = 'Health alert: significant risk for everyone. Prefer indoor activities.';
+        } else if (aqiVal > 300) {
+          aqiBadge = { text: 'Hazardous', bg: 'rgba(244,63,94,0.25)', fg: '#f43f5e' };
           aqiColor = 'red';
-          aqiDesc = 'Everyone may begin to experience health effects. Limit prolonged outdoor exertion.';
+          aqiTheme = 'aqi-hazardous';
+          aqiDesc = 'Emergency conditions. Avoid all outdoor exposure and keep windows shut.';
         }
+
+        const seg = 100 / 6;
+        let markerPct;
+        if (aqiVal <= 50) markerPct = (aqiVal / 50) * seg;
+        else if (aqiVal <= 100) markerPct = seg + ((aqiVal - 50) / 50) * seg;
+        else if (aqiVal <= 150) markerPct = seg * 2 + ((aqiVal - 100) / 50) * seg;
+        else if (aqiVal <= 200) markerPct = seg * 3 + ((aqiVal - 150) / 50) * seg;
+        else if (aqiVal <= 300) markerPct = seg * 4 + ((aqiVal - 200) / 100) * seg;
+        else markerPct = seg * 5 + Math.min(1, (aqiVal - 300) / 200) * seg;
+        markerPct = Math.min(97.5, Math.max(2.5, Math.round(markerPct * 10) / 10));
+
+        const pm25Val = `${Math.round(air.current.pm2_5 || 0)} µg/m³`;
+        const pm10Val = `${Math.round(air.current.pm10 || 0)} µg/m³`;
+
         widgets['aqi'] = {
           icon: '🌬️', name: 'Air Quality',
-          value: aqiVal, unit: 'AQI', color: aqiColor,
+          value: aqiVal, unit: 'AQI (US)', color: aqiColor,
           badge: aqiBadge,
           bar: { pct: Math.min(100, Math.round((aqiVal / 300) * 100)), color: aqiBadge.fg },
           desc: aqiDesc,
           details: [
-            { label: 'PM2.5', value: `${Math.round(air.current.pm2_5 || 0)} µg/m³` },
-            { label: 'PM10',  value: `${Math.round(air.current.pm10 || 0)} µg/m³` }
-          ]
+            { label: 'PM2.5', value: pm25Val },
+            { label: 'PM10',  value: pm10Val }
+          ],
+          aqiMeta: {
+            theme: aqiTheme,
+            markerPct,
+            pm25: pm25Val,
+            pm10: pm10Val,
+            isOffline: false
+          }
         };
       } else {
         widgets['aqi'] = {
@@ -1851,54 +3111,111 @@
           value: 'N/A', unit: '', color: 'gray',
           badge: { text: 'Unavailable', bg: 'rgba(255,255,255,0.08)', fg: '#8899aa' },
           desc: 'Sensor data temporarily unavailable for this region.',
-          details: [{ label: 'Status', value: 'Offline' }]
+          details: [{ label: 'Status', value: 'Offline' }],
+          aqiMeta: {
+            theme: 'aqi-offline',
+            markerPct: 0,
+            pm25: '—',
+            pm10: '—',
+            isOffline: true
+          }
         };
       }
 
-      // 2. UV Index (Health)
-      const uvVal = daily.uv_index_max ? Math.round(daily.uv_index_max[0]) : 0;
-      let uvBadge = { text: 'Low', bg: 'rgba(81,207,102,0.15)', fg: '#51cf66' };
+      // 2. UV Index (Health & Fitness)
+      const uvRaw = daily.uv_index_max && daily.uv_index_max[0] !== null && daily.uv_index_max[0] !== undefined
+        ? Number(daily.uv_index_max[0])
+        : 0;
+      const uvVal = Math.round(uvRaw);
+      let uvBadge = { text: 'Low', bg: 'rgba(74,222,128,0.16)', fg: '#4ade80' };
       let uvColor = 'green';
+      let uvTheme = 'uv-low';
       let uvDesc = 'No protection needed. Safe to enjoy outdoors.';
       if (uvVal >= 3 && uvVal <= 5) {
-        uvBadge = { text: 'Moderate', bg: 'rgba(255,169,77,0.15)', fg: '#ffa94d' };
+        uvBadge = { text: 'Moderate', bg: 'rgba(251,191,36,0.16)', fg: '#fbbf24' };
         uvColor = 'orange';
+        uvTheme = 'uv-moderate';
         uvDesc = 'Wear sunglasses and SPF 30+ sunscreen if outdoors for extended periods.';
       } else if (uvVal >= 6 && uvVal <= 7) {
-        uvBadge = { text: 'High', bg: 'rgba(255,107,107,0.15)', fg: '#ff6b6b' };
+        uvBadge = { text: 'High', bg: 'rgba(251,146,60,0.18)', fg: '#fb923c' };
         uvColor = 'red';
+        uvTheme = 'uv-high';
         uvDesc = 'Protection required. Seek shade during midday hours (11 AM – 3 PM).';
-      } else if (uvVal >= 8) {
-        uvBadge = { text: 'Very High', bg: 'rgba(255,107,107,0.25)', fg: '#ff6b6b' };
+      } else if (uvVal >= 8 && uvVal <= 10) {
+        uvBadge = { text: 'Very High', bg: 'rgba(251,77,122,0.22)', fg: '#fb4d7a' };
         uvColor = 'red';
+        uvTheme = 'uv-very-high';
         uvDesc = 'Extra protection required. Avoid direct sun exposure during peak hours.';
+      } else if (uvVal >= 11) {
+        uvBadge = { text: 'Extreme', bg: 'rgba(192,132,252,0.24)', fg: '#c084fc' };
+        uvColor = 'purple';
+        uvTheme = 'uv-extreme';
+        uvDesc = 'Extreme UV radiation. Stay indoors during midday and wear full sun protection.';
       }
+
+      const uvSeg = 20;
+      let uvMarkerPct;
+      if (uvVal < 3) uvMarkerPct = (uvVal / 3) * uvSeg;
+      else if (uvVal < 6) uvMarkerPct = uvSeg + ((uvVal - 3) / 3) * uvSeg;
+      else if (uvVal < 8) uvMarkerPct = uvSeg * 2 + ((uvVal - 6) / 2) * uvSeg;
+      else if (uvVal < 11) uvMarkerPct = uvSeg * 3 + ((uvVal - 8) / 3) * uvSeg;
+      else uvMarkerPct = uvSeg * 4 + Math.min(1, (uvVal - 11) / 4) * uvSeg;
+      uvMarkerPct = Math.min(96.5, Math.max(3.5, Math.round(uvMarkerPct * 10) / 10));
+
+      const sunscreenText = uvVal >= 8 ? 'SPF 50+ Required' : (uvVal >= 3 ? 'Recommended' : 'Optional');
+
       widgets['uv'] = {
         icon: '☀️', name: 'UV Index',
-        value: uvVal, unit: '', color: uvColor,
+        value: uvVal, unit: 'Peak UV', color: uvColor,
         badge: uvBadge,
         bar: { pct: Math.min(100, Math.round((uvVal / 11) * 100)), color: uvBadge.fg },
         desc: uvDesc,
         details: [
           { label: 'Max Today', value: `${uvVal}` },
-          { label: 'Sunscreen', value: uvVal >= 3 ? 'Recommended' : 'Optional' }
-        ]
+          { label: 'Sunscreen', value: sunscreenText }
+        ],
+        uvMeta: {
+          theme: uvTheme,
+          markerPct: uvMarkerPct,
+          maxToday: `${uvVal}`,
+          sunscreen: sunscreenText
+        }
       };
 
       // 3. Pollen Count (Health)
       if (air && air.current && (air.current.grass_pollen !== undefined || air.current.birch_pollen !== undefined)) {
         const pollenScore = (air.current.grass_pollen || 0) + (air.current.birch_pollen || 0) + (air.current.alder_pollen || 0);
         const pollenText = pollenScore > 50 ? 'High' : (pollenScore > 20 ? 'Moderate' : 'Low');
+        const pollenTheme = pollenText === 'High' ? 'pollen-high' : (pollenText === 'Moderate' ? 'pollen-moderate' : 'pollen-low');
+        const pollenColor = pollenText === 'High' ? 'red' : (pollenText === 'Moderate' ? 'orange' : 'green');
+        const pollenFg = pollenText === 'High' ? '#fb7185' : (pollenText === 'Moderate' ? '#facc15' : '#4ade80');
+        const grassVal = air.current.grass_pollen !== null && air.current.grass_pollen !== undefined ? `${Math.round(air.current.grass_pollen)} gr/m³` : 'N/A';
+        const treeVal = air.current.birch_pollen !== null && air.current.birch_pollen !== undefined ? `${Math.round(air.current.birch_pollen)} gr/m³` : 'N/A';
+
+        let pollenMarkerPct;
+        if (pollenScore <= 0) pollenMarkerPct = 12.5;
+        else if (pollenScore <= 20) pollenMarkerPct = 25 + (pollenScore / 20) * 25;
+        else if (pollenScore <= 50) pollenMarkerPct = 50 + ((pollenScore - 20) / 30) * 25;
+        else pollenMarkerPct = 75 + Math.min(1, (pollenScore - 50) / 50) * 25;
+        pollenMarkerPct = Math.min(95, Math.max(5, Math.round(pollenMarkerPct * 10) / 10));
+
         widgets['pollen'] = {
           icon: '🌼', name: 'Pollen Count',
-          value: pollenText, unit: '', color: pollenText === 'High' ? 'red' : 'green',
-          badge: { text: `${pollenText} Risk`, bg: pollenText === 'High' ? 'rgba(255,107,107,0.15)' : 'rgba(81,207,102,0.15)', fg: pollenText === 'High' ? '#ff6b6b' : '#51cf66' },
-          bar: { pct: pollenText === 'High' ? 80 : (pollenText === 'Moderate' ? 45 : 15), color: pollenText === 'High' ? '#ff6b6b' : '#51cf66' },
+          value: pollenText, unit: 'Allergen Risk', color: pollenColor,
+          badge: { text: `${pollenText} Risk`, bg: 'rgba(255,255,255,0.1)', fg: pollenFg },
+          bar: { pct: pollenText === 'High' ? 80 : (pollenText === 'Moderate' ? 45 : 15), color: pollenFg },
           desc: `Current ambient pollen levels are ${pollenText.toLowerCase()} across vegetation types.`,
           details: [
-            { label: 'Grass Pollen', value: air.current.grass_pollen !== null ? `${Math.round(air.current.grass_pollen)} gr/m³` : 'N/A' },
-            { label: 'Tree Pollen',  value: air.current.birch_pollen !== null ? `${Math.round(air.current.birch_pollen)} gr/m³` : 'N/A' }
-          ]
+            { label: 'Grass Pollen', value: grassVal },
+            { label: 'Tree Pollen',  value: treeVal }
+          ],
+          pollenMeta: {
+            theme: pollenTheme,
+            markerPct: pollenMarkerPct,
+            grass: grassVal,
+            tree: treeVal,
+            isOffline: false
+          }
         };
       } else {
         widgets['pollen'] = {
@@ -1906,22 +3223,42 @@
           value: 'N/A', unit: '', color: 'gray',
           badge: { text: 'Unavailable', bg: 'rgba(255,255,255,0.08)', fg: '#8899aa' },
           desc: 'Regional pollen tracking sensors not present for this area.',
-          details: [{ label: 'Source', value: 'Not reported' }]
+          details: [{ label: 'Source', value: 'Not reported' }],
+          pollenMeta: {
+            theme: 'pollen-offline',
+            markerPct: 0,
+            grass: 'N/A',
+            tree: 'N/A',
+            isOffline: true
+          }
         };
       }
 
       // 4. Humidity (Health)
       const humVal = Math.round(curr.relative_humidity_2m);
+      const humTheme = humVal > 65 ? 'hum-humid' : (humVal < 30 ? 'hum-dry' : 'hum-comfort');
+      const humBadgeText = humVal > 75 ? 'Humid' : (humVal > 65 ? 'Slightly Humid' : (humVal < 30 ? 'Dry' : 'Comfortable'));
+      const humFg = humVal > 65 ? '#60a5fa' : (humVal < 30 ? '#fbbf24' : '#22d3ee');
+      const dewPointVal = `${Math.round(curr.apparent_temperature - (100 - humVal)/5)}°C`;
+      const pressureVal = `${Math.round(curr.surface_pressure || 1013)} hPa`;
+      const humMarkerPct = Math.min(97, Math.max(3, humVal));
+
       widgets['humidity'] = {
         icon: '💧', name: 'Humidity',
         value: humVal, unit: '%', color: 'blue',
-        badge: { text: humVal > 75 ? 'Humid' : (humVal < 30 ? 'Dry' : 'Comfortable'), bg: 'rgba(0,180,216,0.15)', fg: '#00b4d8' },
-        bar: { pct: humVal, color: '#00b4d8' },
-        desc: humVal > 70 ? 'High moisture in the air. Sweat evaporates slowly.' : 'Moisture levels in comfortable range.',
+        badge: { text: humBadgeText, bg: 'rgba(34,211,238,0.15)', fg: humFg },
+        bar: { pct: humVal, color: humFg },
+        desc: humVal > 70 ? 'High moisture in the air. Sweat evaporates slowly.' : (humVal < 30 ? 'Dry ambient air. Stay hydrated indoors and out.' : 'Moisture levels in comfortable range.'),
         details: [
-          { label: 'Dew Point', value: `${Math.round(curr.apparent_temperature - (100 - humVal)/5)}°C` },
-          { label: 'Pressure',  value: `${Math.round(curr.surface_pressure || 1013)} hPa` }
-        ]
+          { label: 'Dew Point', value: dewPointVal },
+          { label: 'Pressure',  value: pressureVal }
+        ],
+        humMeta: {
+          theme: humTheme,
+          markerPct: humMarkerPct,
+          dewPoint: dewPointVal,
+          pressure: pressureVal
+        }
       };
 
       // 5. Sunrise & Sunset (Fitness)
@@ -2271,6 +3608,15 @@
         });
       });
 
+      // Layer 2: Data-presence boost — ensure widgets with valid data are visible
+      const defs = currentLiveState.widgetDefs;
+      Object.keys(widgetScores).forEach(id => {
+        const def = defs[id];
+        if (def && def.value !== 'N/A' && def.value !== null && def.value !== undefined) {
+          widgetScores[id].score += 0.5; // boost for real data availability
+        }
+      });
+
       // Sort by score descending
       let widgets = Object.values(widgetScores);
       widgets.sort((a, b) => b.score - a.score);
@@ -2395,6 +3741,274 @@
 
         const colorClass = { green: 'wc-green', orange: 'wc-orange', red: 'wc-red', blue: 'wc-blue', purple: 'wc-purple', gray: 'wc-gray' }[def.color] || 'wc-blue';
         const interestAttr = pw.matchedInterests.join(',');
+
+        if (pw.id === 'aqi' && def.aqiMeta) {
+          const meta = def.aqiMeta;
+          html += `
+            <div class="widget-card widget-aqi ${meta.theme}" data-interests="${interestAttr}" style="animation-delay: ${0.25 + i * 0.04}s">
+              <div class="aqi-bg-scene" aria-hidden="true">
+                <div class="aqi-ambient-glow"></div>
+                <svg class="aqi-haze-layer aqi-haze-1" viewBox="0 0 1000 100" preserveAspectRatio="none">
+                  <path fill="currentColor" style="color:var(--aqi-accent);opacity:0.35" d="M0,60 Q62.5,25 125,52 T250,48 T375,55 T500,60 Q562.5,25 625,52 T750,48 T875,55 T1000,60 L1000,100 L0,100 Z"></path>
+                </svg>
+                <svg class="aqi-haze-layer aqi-haze-2" viewBox="0 0 1000 100" preserveAspectRatio="none">
+                  <path fill="#ffffff" style="opacity:0.25" d="M0,55 Q80,18 165,48 T330,42 T500,55 Q580,18 665,48 T830,42 T1000,55 L1000,100 L0,100 Z"></path>
+                </svg>
+                <span class="aqi-particle" style="left:12%;width:4px;height:4px;--p-dur:8s;--p-delay:-1s;--p-dx:18px;--p-opacity:0.45"></span>
+                <span class="aqi-particle" style="left:28%;width:3px;height:3px;--p-dur:10.5s;--p-delay:-4s;--p-dx:-16px;--p-opacity:0.35"></span>
+                <span class="aqi-particle" style="left:46%;width:5px;height:5px;--p-dur:9.2s;--p-delay:-2.5s;--p-dx:24px;--p-opacity:0.4"></span>
+                <span class="aqi-particle" style="left:65%;width:3px;height:3px;--p-dur:11.5s;--p-delay:-6s;--p-dx:-20px;--p-opacity:0.38"></span>
+                <span class="aqi-particle" style="left:82%;width:4px;height:4px;--p-dur:8.6s;--p-delay:-3s;--p-dx:14px;--p-opacity:0.42"></span>
+                <span class="aqi-particle" style="left:92%;width:2.5px;height:2.5px;--p-dur:7.5s;--p-delay:-5s;--p-dx:-12px;--p-opacity:0.35"></span>
+                <div class="aqi-bottom-mist"></div>
+                <svg class="aqi-skyline" viewBox="0 0 360 70" preserveAspectRatio="none">
+                  <path fill="currentColor" d="M0,70 L0,48 L14,48 L14,34 L26,34 L26,48 L36,48 L36,28 L52,28 L52,44 L64,44 L64,20 L74,20 L74,14 L82,14 L82,20 L92,20 L92,46 L108,46 L108,32 L124,32 L124,45 L138,45 L138,24 L154,24 L154,48 L170,48 L170,36 L186,36 L186,22 L202,22 L202,42 L218,42 L218,16 L232,16 L232,46 L248,46 L248,30 L264,30 L264,44 L280,44 L280,26 L298,26 L298,48 L314,48 L314,35 L332,35 L332,46 L346,46 L346,38 L360,38 L360,70 Z"></path>
+                </svg>
+              </div>
+              <div class="aqi-content">
+                <div class="widget-header">
+                  <span class="aqi-live-label">
+                    <span class="aqi-live-dot"></span>
+                    Live AQI
+                  </span>
+                  <span class="aqi-status-pill">${def.badge ? def.badge.text : 'Status'}</span>
+                </div>
+                <div class="aqi-score-row">
+                  <span class="aqi-score-num">${def.value}</span>
+                  ${def.unit ? `<span class="aqi-score-unit">${def.unit}</span>` : ''}
+                </div>
+                ${!meta.isOffline ? `
+                  <div class="aqi-spectrum">
+                    <div class="aqi-scale-labels">
+                      <span>Good</span><span>Mod</span><span>Poor</span><span>Unhealthy</span><span>Severe</span><span>Haz</span>
+                    </div>
+                    <div class="aqi-scale-track">
+                      <span class="aqi-seg-1"></span>
+                      <span class="aqi-seg-2"></span>
+                      <span class="aqi-seg-3"></span>
+                      <span class="aqi-seg-4"></span>
+                      <span class="aqi-seg-5"></span>
+                      <span class="aqi-seg-6"></span>
+                      <span class="aqi-scale-marker" style="left:${meta.markerPct}%"></span>
+                    </div>
+                    <div class="aqi-scale-ticks">
+                      <span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300+</span>
+                    </div>
+                  </div>
+                ` : ''}
+                <div class="widget-desc">${def.desc}</div>
+                <div class="aqi-metrics-glass">
+                  <div class="aqi-metric-item">
+                    <span class="aqi-metric-lbl">PM2.5</span>
+                    <span class="aqi-metric-val">${meta.pm25}</span>
+                  </div>
+                  <div class="aqi-metric-item">
+                    <span class="aqi-metric-lbl">PM10</span>
+                    <span class="aqi-metric-val">${meta.pm10}</span>
+                  </div>
+                </div>
+                ${pw.score > 1 ? `<div style="font-size:11px;color:var(--accent);margin-top:auto">⚡ Matches ${pw.score} of your interests</div>` : ''}
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (pw.id === 'uv' && def.uvMeta) {
+          const meta = def.uvMeta;
+          html += `
+            <div class="widget-card widget-uv ${meta.theme}" data-interests="${interestAttr}" style="animation-delay: ${0.25 + i * 0.04}s">
+              <div class="uv-bg-scene" aria-hidden="true">
+                <div class="uv-solar-orb">
+                  <div class="uv-sun-rays"></div>
+                  <div class="uv-sun-halo"></div>
+                  <div class="uv-pulse-wave"></div>
+                  <div class="uv-pulse-wave wave-2"></div>
+                  <div class="uv-sun-core"></div>
+                </div>
+                <span class="uv-photon-spark" style="left:16%;width:3.5px;height:3.5px;--s-dur:7.5s;--s-delay:-1.2s;--s-dx:-14px;--s-opacity:0.45"></span>
+                <span class="uv-photon-spark" style="left:36%;width:4.5px;height:4.5px;--s-dur:9.2s;--s-delay:-3.8s;--s-dx:16px;--s-opacity:0.42"></span>
+                <span class="uv-photon-spark" style="left:58%;width:3px;height:3px;--s-dur:8.4s;--s-delay:-2.1s;--s-dx:-10px;--s-opacity:0.38"></span>
+                <span class="uv-photon-spark" style="left:76%;width:4px;height:4px;--s-dur:10s;--s-delay:-5s;--s-dx:14px;--s-opacity:0.44"></span>
+                <span class="uv-photon-spark" style="left:88%;width:2.5px;height:2.5px;--s-dur:6.8s;--s-delay:-4s;--s-dx:-12px;--s-opacity:0.35"></span>
+                <div class="uv-bottom-glow"></div>
+                <svg class="uv-horizon-svg" viewBox="0 0 360 60" preserveAspectRatio="none">
+                  <path fill="currentColor" d="M0,60 L0,40 Q55,18 115,34 T235,28 T360,36 L360,60 Z"></path>
+                </svg>
+              </div>
+              <div class="uv-content">
+                <div class="widget-header">
+                  <span class="uv-live-label">
+                    <span class="uv-live-dot"></span>
+                    UV Index
+                  </span>
+                  <span class="uv-status-pill">${def.badge ? def.badge.text : 'Status'}</span>
+                </div>
+                <div class="uv-score-row">
+                  <span class="uv-score-num">${def.value}</span>
+                  ${def.unit ? `<span class="uv-score-unit">${def.unit}</span>` : ''}
+                </div>
+                <div class="uv-spectrum">
+                  <div class="uv-scale-labels">
+                    <span>Low</span><span>Mod</span><span>High</span><span>V.High</span><span>Ext</span>
+                  </div>
+                  <div class="uv-scale-track">
+                    <span class="uv-seg-1"></span>
+                    <span class="uv-seg-2"></span>
+                    <span class="uv-seg-3"></span>
+                    <span class="uv-seg-4"></span>
+                    <span class="uv-seg-5"></span>
+                    <span class="uv-scale-marker" style="left:${meta.markerPct}%"></span>
+                  </div>
+                  <div class="uv-scale-ticks">
+                    <span>0</span><span>3</span><span>6</span><span>8</span><span>11+</span>
+                  </div>
+                </div>
+                <div class="widget-desc">${def.desc}</div>
+                <div class="uv-metrics-glass">
+                  <div class="uv-metric-item">
+                    <span class="uv-metric-lbl">Max Today</span>
+                    <span class="uv-metric-val">${meta.maxToday}</span>
+                  </div>
+                  <div class="uv-metric-item">
+                    <span class="uv-metric-lbl">Sunscreen</span>
+                    <span class="uv-metric-val">${meta.sunscreen}</span>
+                  </div>
+                </div>
+                ${pw.score > 1 ? `<div style="font-size:11px;color:var(--accent);margin-top:auto">⚡ Matches ${pw.score} of your interests</div>` : ''}
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (pw.id === 'pollen' && def.pollenMeta) {
+          const meta = def.pollenMeta;
+          html += `
+            <div class="widget-card widget-pollen ${meta.theme}" data-interests="${interestAttr}" style="animation-delay: ${0.25 + i * 0.04}s">
+              <div class="pollen-bg-scene" aria-hidden="true">
+                <div class="pollen-ambient-glow"></div>
+                <span class="pollen-grain" style="left:12%;bottom:12px;width:5px;height:5px;--pg-dur:9s;--pg-delay:-1s;--pg-dx1:18px;--pg-dx2:40px;--pg-opacity:0.55"></span>
+                <span class="pollen-grain" style="left:28%;bottom:4px;width:3.5px;height:3.5px;--pg-dur:11s;--pg-delay:-4s;--pg-dx1:-14px;--pg-dx2:-30px;--pg-opacity:0.42"></span>
+                <span class="pollen-grain" style="left:46%;bottom:18px;width:6px;height:6px;--pg-dur:10.5s;--pg-delay:-2.5s;--pg-dx1:24px;--pg-dx2:52px;--pg-opacity:0.48"></span>
+                <span class="pollen-grain" style="left:64%;bottom:6px;width:4px;height:4px;--pg-dur:8.8s;--pg-delay:-5.5s;--pg-dx1:16px;--pg-dx2:36px;--pg-opacity:0.5"></span>
+                <span class="pollen-grain" style="left:80%;bottom:14px;width:3px;height:3px;--pg-dur:9.6s;--pg-delay:-3s;--pg-dx1:-18px;--pg-dx2:-34px;--pg-opacity:0.45"></span>
+                <span class="pollen-grain" style="left:90%;bottom:8px;width:4.5px;height:4.5px;--pg-dur:12s;--pg-delay:-7s;--pg-dx1:14px;--pg-dx2:28px;--pg-opacity:0.4"></span>
+                <div class="pollen-bottom-mist"></div>
+                <svg class="pollen-meadow-svg" viewBox="0 0 360 64" preserveAspectRatio="none">
+                  <path fill="currentColor" d="M0,64 L0,44 Q45,26 95,40 T195,36 T290,42 T360,34 L360,64 Z"></path>
+                  <path fill="currentColor" opacity="0.65" d="M22,46 L25,22 L28,46 M38,44 L43,26 L46,44 M74,40 L77,19 L80,40 M118,41 L122,20 L125,41 M164,39 L167,16 L171,39 M215,38 L220,21 L223,38 M268,42 L272,22 L275,42 M314,39 L318,18 L322,39"></path>
+                </svg>
+              </div>
+              <div class="pollen-content">
+                <div class="widget-header">
+                  <span class="pollen-live-label">
+                    <span class="pollen-live-dot"></span>
+                    Pollen Count
+                  </span>
+                  <span class="pollen-status-pill">${def.badge ? def.badge.text : 'Status'}</span>
+                </div>
+                <div class="pollen-score-row">
+                  <span class="pollen-score-val">${def.value}</span>
+                  ${def.unit ? `<span class="pollen-score-unit">${def.unit}</span>` : ''}
+                </div>
+                ${!meta.isOffline ? `
+                  <div class="pollen-spectrum">
+                    <div class="pollen-scale-labels">
+                      <span>None</span><span>Low</span><span>Mod</span><span>High</span>
+                    </div>
+                    <div class="pollen-scale-track">
+                      <span class="pollen-seg-1"></span>
+                      <span class="pollen-seg-2"></span>
+                      <span class="pollen-seg-3"></span>
+                      <span class="pollen-seg-4"></span>
+                      <span class="pollen-scale-marker" style="left:${meta.markerPct}%"></span>
+                    </div>
+                    <div class="pollen-scale-ticks">
+                      <span>0</span><span>1–20</span><span>21–50</span><span>50+</span>
+                    </div>
+                  </div>
+                ` : ''}
+                <div class="widget-desc">${def.desc}</div>
+                <div class="pollen-metrics-glass">
+                  <div class="pollen-metric-item">
+                    <span class="pollen-metric-lbl">Grass Pollen</span>
+                    <span class="pollen-metric-val">${meta.grass}</span>
+                  </div>
+                  <div class="pollen-metric-item">
+                    <span class="pollen-metric-lbl">Tree Pollen</span>
+                    <span class="pollen-metric-val">${meta.tree}</span>
+                  </div>
+                </div>
+                ${pw.score > 1 ? `<div style="font-size:11px;color:var(--accent);margin-top:auto">⚡ Matches ${pw.score} of your interests</div>` : ''}
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (pw.id === 'humidity' && def.humMeta) {
+          const meta = def.humMeta;
+          html += `
+            <div class="widget-card widget-humidity ${meta.theme}" data-interests="${interestAttr}" style="animation-delay: ${0.25 + i * 0.04}s">
+              <div class="hum-bg-scene" aria-hidden="true">
+                <div class="hum-ambient-glow"></div>
+                <span class="hum-droplet" style="left:14%;width:6px;height:8px;--hd-dur:7.8s;--hd-delay:-1.2s;--hd-dx:8px;--hd-opacity:0.45"></span>
+                <span class="hum-droplet" style="left:34%;width:5px;height:7px;--hd-dur:9.4s;--hd-delay:-4s;--hd-dx:-8px;--hd-opacity:0.38"></span>
+                <span class="hum-droplet" style="left:55%;width:7px;height:9px;--hd-dur:8.6s;--hd-delay:-2.4s;--hd-dx:10px;--hd-opacity:0.48"></span>
+                <span class="hum-droplet" style="left:76%;width:5px;height:7px;--hd-dur:10.2s;--hd-delay:-5.5s;--hd-dx:-6px;--hd-opacity:0.4"></span>
+                <span class="hum-droplet" style="left:89%;width:4px;height:6px;--hd-dur:7.2s;--hd-delay:-3.1s;--hd-dx:6px;--hd-opacity:0.35"></span>
+                <svg class="hum-wave-layer hum-wave-1" viewBox="0 0 1000 80" preserveAspectRatio="none">
+                  <path fill="currentColor" style="color:var(--hum-accent)" d="M0,45 Q125,18 250,45 T500,45 T750,45 T1000,45 L1000,80 L0,80 Z"></path>
+                </svg>
+                <svg class="hum-wave-layer hum-wave-2" viewBox="0 0 1000 80" preserveAspectRatio="none">
+                  <path fill="#ffffff" style="opacity:0.45" d="M0,50 Q125,24 250,50 T500,50 T750,50 T1000,50 L1000,80 L0,80 Z"></path>
+                </svg>
+                <div class="hum-bottom-mist"></div>
+              </div>
+              <div class="hum-content">
+                <div class="widget-header">
+                  <span class="hum-live-label">
+                    <span class="hum-live-dot"></span>
+                    Humidity
+                  </span>
+                  <span class="hum-status-pill">${def.badge ? def.badge.text : 'Status'}</span>
+                </div>
+                <div class="hum-score-row">
+                  <span class="hum-score-num">${def.value}</span>
+                  ${def.unit ? `<span class="hum-score-unit">${def.unit} Relative</span>` : ''}
+                </div>
+                <div class="hum-spectrum">
+                  <div class="hum-scale-labels">
+                    <span>Dry</span><span>Ideal (30–65%)</span><span>Humid</span>
+                  </div>
+                  <div class="hum-scale-track">
+                    <span class="hum-seg-1"></span>
+                    <span class="hum-seg-2"></span>
+                    <span class="hum-seg-3"></span>
+                    <span class="hum-scale-marker" style="left:${meta.markerPct}%"></span>
+                  </div>
+                  <div class="hum-scale-ticks">
+                    <span>0%</span><span>30%</span><span>65%</span><span>100%</span>
+                  </div>
+                </div>
+                <div class="widget-desc">${def.desc}</div>
+                <div class="hum-metrics-glass">
+                  <div class="hum-metric-item">
+                    <span class="hum-metric-lbl">Dew Point</span>
+                    <span class="hum-metric-val">${meta.dewPoint}</span>
+                  </div>
+                  <div class="hum-metric-item">
+                    <span class="hum-metric-lbl">Pressure</span>
+                    <span class="hum-metric-val">${meta.pressure}</span>
+                  </div>
+                </div>
+                ${pw.score > 1 ? `<div style="font-size:11px;color:var(--accent);margin-top:auto">⚡ Matches ${pw.score} of your interests</div>` : ''}
+              </div>
+            </div>
+          `;
+          return;
+        }
 
         html += `
           <div class="widget-card ${colorClass}" data-interests="${interestAttr}" style="animation-delay: ${0.25 + i * 0.04}s">

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mausam — Contact Us</title>
+  <style>
+    /* ───────── RESET & BASE ───────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-primary:    #0f1923;
+      --bg-secondary:  #141f2b;
+      --bg-card:       #1a2735;
+      --bg-card-hover: #243447;
+      --accent:        #00b4d8;
+      --accent-glow:   rgba(0, 180, 216, 0.28);
+      --text-primary:  #e8edf2;
+      --text-secondary:#8899aa;
+      --border:        #2a3a4a;
+      --danger:        #ff6b6b;
+      --warning:       #ffa94d;
+      --success:       #51cf66;
+      --radius:        16px;
+      --radius-sm:     10px;
+      --transition:    0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(0,180,216,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 80%, rgba(0,180,216,0.06) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ───────── TOP NAV ───────── */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15,25,35,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(42,58,74,0.5);
+      padding: 0 32px;
+    }
+
+    .topnav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      background: linear-gradient(135deg, var(--accent), #90e0ef);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-badge {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      background: rgba(0,180,216,0.12);
+      color: var(--accent);
+      border: 1px solid rgba(0,180,216,0.2);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn-ghost {
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .nav-btn-ghost:hover {
+      color: var(--accent);
+      background: rgba(0,180,216,0.08);
+      border-color: rgba(0,180,216,0.15);
+    }
+
+    .nav-btn-ghost.active {
+      color: var(--accent);
+      background: rgba(0,180,216,0.1);
+      border-color: rgba(0,180,216,0.2);
+    }
+
+    .nav-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), #0096c7);
+      color: #fff;
+      text-decoration: none;
+      transition: all var(--transition);
+      box-shadow: 0 4px 16px rgba(0,180,216,0.25);
+    }
+
+    .nav-btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(0,180,216,0.35);
+    }
+
+    /* ───────── MAIN CONTENT ───────── */
+    .page {
+      flex: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 32px 60px;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    /* ───────── HERO SECTION ───────── */
+    .contact-hero {
+      text-align: center;
+      margin-bottom: 48px;
+      animation: fadeInUp 0.5s ease backwards;
+    }
+
+    .contact-hero h1 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--accent), #90e0ef);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .contact-hero p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ───────── TEAM CARDS ───────── */
+    .team-section {
+      margin-bottom: 48px;
+    }
+
+    .team-section h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .team-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      transition: all var(--transition);
+      animation: fadeInUp 0.5s ease backwards;
+    }
+
+    .team-card:nth-child(1) { animation-delay: 0.1s; }
+    .team-card:nth-child(2) { animation-delay: 0.18s; }
+    .team-card:nth-child(3) { animation-delay: 0.26s; }
+
+    .team-card:hover {
+      border-color: rgba(0,180,216,0.3);
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    .team-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(0,180,216,0.2), rgba(144,224,239,0.1));
+      border: 2px solid rgba(0,180,216,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 16px;
+    }
+
+    .team-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .team-role {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .team-contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .team-contact-item {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .team-contact-item a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .team-contact-item a:hover {
+      color: var(--accent);
+    }
+
+    /* ───────── CONTACT FORM ───────── */
+    .form-section {
+      margin-bottom: 48px;
+      animation: fadeInUp 0.5s ease backwards 0.3s;
+    }
+
+    .form-section h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+      transition: all var(--transition);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), #0096c7);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: 0 4px 16px rgba(0,180,216,0.25);
+      margin-top: 4px;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(0,180,216,0.35);
+    }
+
+    .form-submit:active {
+      transform: translateY(0);
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 14px;
+      opacity: 0.7;
+    }
+
+    /* ───────── PROJECT INFO ───────── */
+    .project-info {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 48px;
+      animation: fadeInUp 0.5s ease backwards 0.4s;
+    }
+
+    .project-info h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .project-info p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .project-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .p-chip {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: rgba(0,180,216,0.08);
+      border: 1px solid rgba(0,180,216,0.15);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ───────── FOOTER ───────── */
+    .app-footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .footer-logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      background: linear-gradient(135deg, var(--accent), #90e0ef);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-tagline {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .footer-team-badge {
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: rgba(0,180,216,0.08);
+      color: var(--accent);
+      border: 1px solid rgba(0,180,216,0.15);
+      font-weight: 600;
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 16px;
+    }
+
+    .footer-content {
+      text-align: center;
+    }
+
+    .footer-rights {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .footer-authors {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .footer-authors a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer-authors strong {
+      color: var(--text-primary);
+    }
+
+    .footer-chips {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .f-chip {
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    /* ───────── ANIMATIONS ───────── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ───────── RESPONSIVE ───────── */
+    @media (max-width: 768px) {
+      .topnav { padding: 0 16px; }
+      .topnav-inner { height: 56px; }
+      .nav-badge { display: none; }
+      .nav-btn-ghost { padding: 6px 10px; font-size: 12px; }
+      .nav-btn-primary { padding: 7px 14px; font-size: 12px; }
+      .page { padding: 28px 16px 48px; }
+      .contact-hero h1 { font-size: 28px; }
+      .contact-hero p { font-size: 14px; }
+      .team-grid { grid-template-columns: 1fr; }
+      .contact-form { padding: 20px; }
+      .form-row { grid-template-columns: 1fr; }
+      .project-info { padding: 20px; }
+      .app-footer { padding: 24px 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .contact-hero h1 { font-size: 24px; }
+      .nav-actions { gap: 6px; }
+      .logo-text { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ TOP NAV ═══ -->
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="logo-icon">
+          <svg width="38" height="38" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="url(#navGrad)" stroke-width="2"/>
+            <path d="M12 20 Q14 12 18 14 Q22 16 20 22 Q18 26 14 24 Q10 22 12 20Z" fill="url(#navGrad)" opacity="0.6"/>
+            <circle cx="22" cy="12" r="3" fill="#90e0ef" opacity="0.8"/>
+            <defs>
+              <linearGradient id="navGrad" x1="0" y1="0" x2="36" y2="36">
+                <stop offset="0%" stop-color="#00b4d8"/>
+                <stop offset="100%" stop-color="#90e0ef"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">MAUSAM</span>
+        <span class="nav-badge">SIH26076</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="nav-btn-ghost">Home</a>
+        <a href="mainUI.html" class="nav-btn-ghost">Dashboard</a>
+        <a href="contact.html" class="nav-btn-ghost active">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <div class="page">
+
+    <!-- Hero -->
+    <div class="contact-hero">
+      <h1>📬 Contact Us</h1>
+      <p>Have a question, feedback, or collaboration idea? Reach out to the Mausam team — we'd love to hear from you.</p>
+    </div>
+
+    <!-- Team Cards -->
+    <div class="team-section">
+      <h2>👥 Our Team</h2>
+      <div class="team-grid">
+
+        <div class="team-card">
+          <div class="team-avatar">👨‍💻</div>
+          <div class="team-name">Hariprasad P S</div>
+          <div class="team-role">Lead Developer & Architect</div>
+          <div class="team-contact-row">
+            <div class="team-contact-item">📧 <a href="mailto:hariprasad@example.com">hariprasad@example.com</a></div>
+            <div class="team-contact-item">📱 <a href="tel:+91-9876543210">+91-98765-43210</a></div>
+            <div class="team-contact-item">🔗 <a href="#">github.com/hariprasad</a></div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">🧑‍💻</div>
+          <div class="team-name">Kalangyiam M</div>
+          <div class="team-role">Frontend & UX Developer</div>
+          <div class="team-contact-row">
+            <div class="team-contact-item">📧 <a href="mailto:kalangyiam@example.com">kalangyiam@example.com</a></div>
+            <div class="team-contact-item">📱 <a href="tel:+91-9876543211">+91-98765-43211</a></div>
+            <div class="team-contact-item">🔗 <a href="#">github.com/kalangyiam</a></div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">🧑‍🔬</div>
+          <div class="team-name">Harish M</div>
+          <div class="team-role">Data & Algorithm Engineer</div>
+          <div class="team-contact-row">
+            <div class="team-contact-item">📧 <a href="mailto:harish@example.com">harish@example.com</a></div>
+            <div class="team-contact-item">📱 <a href="tel:+91-9876543212">+91-98765-43212</a></div>
+            <div class="team-contact-item">🔗 <a href="#">github.com/harish</a></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="form-section">
+      <h2>✉️ Send a Message</h2>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label>Your Email</label>
+            <input type="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="What is this about?" />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Write your message here..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">
+          Send Message
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="form-note">📌 This form is a placeholder — backend integration coming soon.</p>
+      </form>
+    </div>
+
+    <!-- Project Info -->
+    <div class="project-info">
+      <h3>🛰️ About Mausam</h3>
+      <p>
+        Mausam is a personalized weather dashboard built for SIH 2026 (Problem Statement 26076).
+        It delivers real-time meteorological data tailored to your interests — health, fitness, agriculture,
+        travel, commuting, and more — using a multi-layer decision algorithm that scores and prioritizes
+        weather widgets based on what matters most to you.
+      </p>
+      <div class="project-chips">
+        <span class="p-chip">⚡ Real-time Satellite Sync</span>
+        <span class="p-chip">🛰️ Open-Meteo & ECMWF Models</span>
+        <span class="p-chip">📍 OpenStreetMap Geocoding</span>
+        <span class="p-chip">🧠 Interest-based Scoring</span>
+        <span class="p-chip">📱 Mobile-first Design</span>
+        <span class="p-chip">🌐 100% Client-side</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">MAUSAM</span>
+          <span class="footer-tagline">Personalized Weather Homepage • SIH26076</span>
+        </div>
+        <div class="footer-team-badge">Team Kryptonians</div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-content">
+        <p class="footer-rights">Rights yet to be reserved &copy; 2026 Mausam Project</p>
+        <p class="footer-authors">
+          Developed by <a href="contact.html"><strong>Hariprasad P S</strong></a>, <strong>Kalangyiam M</strong>, and <strong>Harish M</strong>
+        </p>
+        <div class="footer-chips">
+          <span class="f-chip">⚡ Real-time Satellite Sync</span>
+          <span class="f-chip">🛰️ Open-Meteo & ECMWF Models</span>
+          <span class="f-chip">📍 OpenStreetMap Geocoding</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert('Thank you for your message! 📬\nThis is a placeholder — backend integration is coming soon.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
